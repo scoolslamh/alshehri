@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة التحكم - نظام إدارة المدارس</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+  <!-- الهيدر -->
+  <div id="header-placeholder"></div>
+
+  <!-- محتوى لوحة التحكم -->
+  <main class="dashboard">
+    <!-- شريط الأدوات -->
+    <section class="toolbar">
+      <button id="addSchoolBtn">➕ إضافة مدرسة</button>
+    </section>
+
+    <!-- جدول المدارس -->
+    <section>
+      <table id="schoolTable">
+        <thead>
+          <tr>
+            <th>الرقم الإحصائي</th>
+            <th>اسم المدرسة</th>
+            <th>المدير/ة</th>
+            <th>المنسق/ة</th>
+            <th>اسم الحارس</th>
+            <th>عدد الطلاب</th>
+            <th>عدد المنسوبين</th>
+            <th>الملاحظات</th>
+            <th>الإجراءات</th>
+          </tr>
+        </thead>
+        <tbody id="schoolTableBody">
+          <!-- سيتم ملء البيانات تلقائيًا -->
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <!-- نافذة الإضافة / التعديل -->
+  <div id="schoolModal" class="modal hidden">
+    <div class="modal-content">
+      <h3 id="modalTitle">إضافة مدرسة</h3>
+      <form id="schoolForm">
+        <label for="schoolCode">الرقم الإحصائي:</label>
+        <input type="text" id="schoolCode" required />
+
+        <label for="schoolName">اسم المدرسة:</label>
+        <input type="text" id="schoolName" required />
+
+        <label for="principal">اسم المدير/ة:</label>
+        <input type="text" id="principal" />
+
+        <label for="coordinator">اسم المنسق/ة:</label>
+        <input type="text" id="coordinator" />
+
+        <label for="guardName">اسم الحارس:</label>
+        <input type="text" id="guardName" />
+
+        <label for="studentCount">عدد الطلاب:</label>
+        <input type="number" id="studentCount" min="0" />
+
+        <label for="staffCount">عدد المنسوبين:</label>
+        <input type="number" id="staffCount" min="0" />
+
+        <label for="notes">الملاحظات:</label>
+        <textarea id="notes" rows="2"></textarea>
+
+        <div class="modal-actions">
+          <button type="submit">💾 حفظ</button>
+          <button type="button" id="resetForm">↩️ استعادة</button>
+          <button type="button" id="cancelModal">❌ إلغاء</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- الفوتر -->
+  <div id="footer-placeholder"></div>
+
+  <!-- ملفات السكربت -->
+  <script src="../js/includes.js"></script>
+  <script src="../js/dashboard.js"></script>
+</body>
+</html>
